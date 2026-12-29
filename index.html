@@ -176,7 +176,7 @@ svg text{font-family:inherit;fill:var(--ink)}#run{display:block;width:100%}
 </section>
 
 <section id="hw1">
-<h2>HW1'de söz verdiklerim</h2>
+<h2>HW1'de altı söz verdim, dördü tamam</h2>
 <div class="kart" id="soz"></div>
 </section>
 
@@ -306,7 +306,7 @@ const capAt=(c,n)=>{const a=caps(c);if(n>=a.at(-1)[0])return a.at(-1)[1]/a[0][1]
  const go=()=>{$('yar').classList.remove('go');void $('yar').offsetWidth;$('yar').classList.add('go')};$('yarb').onclick=go;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){go();o.disconnect()}},{threshold:.4}).observe($('yar'));
  const Z={B0005:[17.57,.78],B0006:[23.19,3.08],B0007:[15.2,12.79],B0018:[16.79,1.93]};$('dortson').innerHTML=C.map(c=>`<div><div class="kr"></div><b>−%${Math.round(100*(1-Z[c][1]/Z[c][0]))}</b><span>${c}: ${f(Z[c][0])} → ${f(Z[c][1])}</span></div>`).join('');
  [...$('dortson').querySelectorAll('.kr')].forEach((e,i)=>{const p=pil(e);p.set({lv:1-Z[C[i]][1]/Z[C[i]][0],cap:1,mood:C[i]=='B0007'?'tela':'iyi'});e.onpointerenter=()=>p.play('hop')});
- $('soz').innerHTML=[['Tuttu','d1','Hata en az %50 azalacak','Ortalamada %74. Dört pilin üçünde tuttu, B0007\'de %16.'],['Test edilemedi','d3','500 döngüyü geçmiş pillerde','Bu pillerde en fazla 168 döngü var. İddiam artık “eğitimde görülmemiş pillerde”.'],['Kısmen','d2','Ağ yalnızca son %15\'te çalışacak','Yeni pilde %13–16 civarında uyanıyor. Yaşlı pilde voltaj erken düştüğü için B0006\'da %53\'te uyandı.'],['Yapılacak','d3','Eşik voltajın düşme hızına bağlanacak','Şimdilik eğitim pillerinden hesaplanan sabit bir voltaj kullanıyorum.'],['Kısmen','d2','Basit yöntem yeterse ağdan vazgeçerim','Voltaj tablosu yetmedi (8,8 puan). Doğrusal düzeltme temiz veride önde, voltaj sensörü bozulunca LSTM önde.']].map(r=>`<div><span class="dam ${r[1]}">${r[0]}</span><h3>${r[2]}</h3>${r[3]}</div>`).join('')}
+ $('soz').innerHTML=[['Sözü aştı','d1','Hata en az %50 azalacak','Ortalamada <b>%74</b> azaldı. Dört pilin üçünde azalma %87 ve üstü, B0007\'de %16.'],['Daha iyisi çıktı','d1','Ağ son %15\'te çalışacak','Yaşlı pilde %15\'i beklemek geç kalmak olurdu: örnek 56 deşarjın <b>30\'unda sayaç %15\'e hiç inmiyor.</b> Bizim ağ voltaja baktığı için pil yaşlandıkça daha erken uyanıyor. En yaşlı B0006\'da %53\'te devreye girdi, %15\'e kadarki hatayı 27,8 puandan 3,5\'e indirdi. Bedeli: yaşlı pilde daha uzun çalışıyor.'],['Sözü aştı','d1','Görmediği bir pilde sınanacak','HW1\'de tek pille sınav planlamıştım. <b>Dört pilin dördü de</b> sırayla saklanıp sınavda kullanıldı.'],['Ağ kazandı','d1','Voltaj tablosu yeterse ağdan vazgeçerim','Yetmedi: tablo 8,8, ağ <b>4,6 puan</b> yanıldı. Daha güçlü rakip doğrusal düzeltme: temiz veride o önde, voltaj sensörü bozulunca ağ önde.'],['Sırada','d2','500 döngüyü geçmiş pillerde denenecek','Bu veri setindeki en yaşlı pil 168 döngüde. İddiayı 500\'e taşımak için daha uzun ömürlü pil verisi gerekiyor.'],['Sırada','d2','Eşik voltajın düşme hızına bağlanacak','İlk prototip, eğitim pillerinden bulunan sabit bir eşik kullanıyor. Düşme hızına bakan eşik, dalgalı akım denemesiyle birlikte gelecek.']].map(r=>`<div><span class="dam ${r[1]}">${r[0]}</span><h3>${r[2]}</h3>${r[3]}</div>`).join('')}
 
 // ---------- Sayfa: azalan sıvı, kabarcıklar, kartların gelişi ----------
 {const s=$('sivi').firstElementChild;for(let i=0;i<14;i++){const b=document.createElement('i'),z=8+i*37%26;b.style.cssText=`left:${(i*61+7)%100}%;width:${z}px;height:${z}px;animation-duration:${9+i*5%11}s;animation-delay:-${i*3.1}s`;s.append(b)}
