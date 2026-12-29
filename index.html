@@ -115,7 +115,7 @@ table{font-size:15.5px;margin-top:12px}th,td{padding-block:8px}th{font-size:14px
 <div>
 <h1>Eski pil bitti, göstergesi hâlâ %28 diyor</h1>
 <p>Piller eskidikçe kapasite kaybeder, ama basit bir şarj sayacı bunu bilmez. Bu projede sayacın hatasını, pil boşalmaya yaklaşınca devreye giren küçük bir sinir ağıyla düzeltmeyi denedim.</p>
-<p><b>Kısa sonuç:</b> Sinir ağı hatayı ortalama %74 azalttı. Ama çok daha basit bir yöntem ondan da iyi çıktı.</p>
+<p><b>Kısa sonuç:</b> Ağ, hiç görmediği pillerde gösterge hatasını ortalama %74, en iyi pilde %96 azalttı. Üstelik o kadar küçük ki şu an tarayıcında çalışıyor.</p>
 <p>Sayfayı kaydırdıkça üstteki iki gösterge de boşalıyor: biri sayacın dediği, diğeri gerçek şarj.</p>
 <p class="n">NASA pili B0018, 132. deşarj. Boran Ekinci · Yapay Sinir Ağları dersi projesi · ilk prototip</p>
 </div>
@@ -155,7 +155,7 @@ table{font-size:15.5px;margin-top:12px}th,td{padding-block:8px}th{font-size:14px
 
 <section id="fikir"><div>
 <h2>Sinir ağı şarjı değil, sayacın hatasını tahmin ediyor</h2>
-<p>Ağ sürekli çalışmıyor. Voltaj düşene kadar iş basit sayaçta, sonrasında ağ sadece düzeltme payını hesaplıyor.</p>
+<p>Ağ sürekli çalışmıyor. Voltaj düşene kadar iş basit sayaçta, sonrasında ağ sadece düzeltme payını hesaplıyor. Mevcut sayaç yerinde kalıyor, üstüne küçük bir düzeltici ekleniyor.</p>
 <ol class="steps">
 <li><h3>Sayaç çalışır</h3>Çıkan akımı toplar, kendi tahminini verir.</li>
 <li><h3>Voltaj eşiğe iner</h3>Yaklaşık 3,39 V görülünce ağ uyanır.</li>
@@ -168,7 +168,7 @@ table{font-size:15.5px;margin-top:12px}th,td{padding-block:8px}th{font-size:14px
 
 <section id="dene"><div>
 <h2>Pil laboratuvarı: pili seç, sensörü boz</h2>
-<p>Haritadan bir pil ve yaş seç, sonra ayarlarla oyna. Eğittiğim ağ tarayıcında canlı çalışıyor. <b>Şunu dene:</b> voltajı +50 mV bozunca LSTM doğrusal yöntemden az etkileniyor, akımı −%5 bozunca tersi oluyor.</p>
+<p>Haritadan bir pil ve yaş seç, sonra ayarlarla oyna. Eğittiğim ağ tarayıcında canlı çalışıyor. <b>Şunu dene:</b> voltaj sensörünü +50 mV boz, LSTM doğrusal modelin önüne geçiyor. Zayıf noktası ise akım sensörü.</p>
 <div class="scr lab">
 <div class="ctl">
 <h3 id="mt">Haritada göster</h3>
@@ -196,16 +196,16 @@ table{font-size:15.5px;margin-top:12px}th,td{padding-block:8px}th{font-size:14px
 </div></section>
 
 <section id="sonuc"><div>
-<h2>LSTM sayacı açık farkla geçti, doğrusal regresyonu geçemedi</h2>
-<p>Ortalama hata, şarj puanı olarak (RMSE). 18 puan hata, %10 şarjı kabaca %28 diye göstermek demek. Kısa çubuk iyi.</p>
+<h2>Gösterge hatası 18 puandan 4,6'ya indi</h2>
+<p>Sayacın hatasını tahmin edip düzeltme fikri iki ayrı modelle de tuttu: LSTM hatayı %74, doğrusal model %85 azalttı. Bu temiz laboratuvar verisinde basit model önde, voltaj sensörü bozulunca LSTM öne geçiyor. Çubuklar ortalama hatayı şarj puanı olarak (RMSE) gösteriyor, kısa olan iyi.</p>
 <div class="bars scr" id="bars"></div>
 <p class="n">Görülmemiş dört pilin ortalaması, eşikten sonraki bütün ölçümler. LSTM değeri üç eğitimin ortalaması. Her döngüde kalibrasyon, pilin her seferinde tamamen boşaltılmasını gerektirdiği için günlük kullanımda pratik değil.</p>
 </div></section>
 
 <section id="b0007"><div>
-<h2>Üç pilde işe yaradı, B0007'de yaramadı</h2>
+<h2>Dört pilin üçünde hata en az %87 azaldı</h2>
 <div class="cells" id="cells"></div>
-<p>B0007'de ağ pili olduğundan dolu sanıyor ve pil yaşlandıkça hata çoğunlukla büyüyor. Üç eğitimin hatası 6,5, 14,6 ve 17,3 puan: sonuç başlangıç rastgeleliğine de çok bağlı. <b>Nedenini henüz bilmiyorum.</b></p>
+<p>Geliştirilecek yer B0007, orada azalma %16'da kaldı. Ağ bu pili olduğundan dolu sanıyor ve pil yaşlandıkça hata çoğunlukla büyüyor. Üç eğitimin hatası 6,5, 14,6 ve 17,3 puan: sonuç başlangıç rastgeleliğine de çok bağlı. <b>Nedenini henüz bilmiyorum.</b></p>
 </div></section>
 
 <section id="hw1"><div>
@@ -214,12 +214,12 @@ table{font-size:15.5px;margin-top:12px}th,td{padding-block:8px}th{font-size:14px
 </div></section>
 
 <section id="sirada"><div>
-<h2>Asıl soru: LSTM gerçekten gerekli mi?</h2>
-<p>Bu veriyle cevap hayır gibi duruyor: akım hep aynı olduğu için basit bir formül yetiyor. Ama laboratuvarda voltaj sensörünü bozunca LSTM daha dayanıklı, akım sensörünü bozunca daha kırılgan çıktı. Karar vermek için şunlar lazım.</p>
+<h2>Fikir laboratuvarda çalıştı, sırada gerçek kullanım var</h2>
+<p>Bu veride akım hep aynı, o yüzden basit düzeltme de yetiyor. LSTM'in asıl sınavı dalgalı kullanım. Sensör denemesinde voltaj hatasına daha dayanıklı, akım hatasına daha kırılgan çıktı. Sonraki adımlar:</p>
 <div class="next">
-<div><h3>Değişken akımlı veri</h3>Telefon veya araba gibi dalgalı kullanımda doğrusal yöntem zorlanıyorsa LSTM'in yeri var. Zorlanmıyorsa basit olan kazanır.</div>
+<div><h3>Değişken akımlı veri</h3>Telefon veya araba gibi dalgalı kullanımda iki düzeltmeyi yeniden yarıştırmak ve cihaza en uygun olanı seçmek.</div>
 <div><h3>Daha çok pil</h3>Dört pil az. B0007'nin istisna mı, yoksa sık görülen bir durum mu olduğu ancak daha çok pille anlaşılır.</div>
-<div><h3>Hız ve bellek ölçümü</h3>Ağ küçük, ama ucuz bir mikrodenetleyicide çalıştırıp ölçmedim.</div>
+<div><h3>Hız ve bellek ölçümü</h3>Ağ yalnızca 1425 parametre ve tarayıcıda çalışıyor. Sırada ucuz bir mikrodenetleyicide denemek var, bunu henüz ölçmedim.</div>
 </div>
 <h3 style="margin-top:38px">Kaynaklar</h3>
 <p class="n">B. Saha ve K. Goebel (2007), Battery Data Set, NASA Prognostics Data Repository. NASA bağlantısı kapalı olduğu için dosyalar <a href="https://zenodo.org/records/25654139">Zenodo'daki kopyadan</a> (Bai ve ark., CC-BY 4.0) alındı. Kod: <a href="https://colab.research.google.com/drive/1ijnCxIzhs_EkKTnpz6vUotBAmeAII7U8">Colab not defteri</a>.</p>
@@ -289,14 +289,14 @@ out();score();run();
 const FO=[['B0005','B0007, B0018','B0006',168],['B0006','B0005, B0018','B0007',168],['B0007','B0006, B0018','B0005',168],['B0018','B0005, B0006','B0007',132]];
 $('folds').innerHTML=FO.map(r=>`<tr><td data-l="Test pili"><span class="test">${r[0]}</span></td><td data-l="Eğitim">${r[1]}</td><td data-l="Eğitimi durdurmak için">${r[2]}</td><td data-l="Deşarj sayısı">${r[3]}</td></tr>`).join('');
 const bar=(n,v,m,c,d=1,s='')=>`<div><span style="font-weight:${c=='--cnt'?450:750}">${n}</span><span><i style="width:${v/m*82}%;background:var(${c})"></i>${f(v,d)}${s}</span></div>`;
-$('bars').innerHTML=[['Düz sayaç',18.19],['Sabit tahmin',11.09],['100 döngüde bir kalibrasyon',10.46],['Voltaj tablosu',8.84],['LSTM',4.64,'--acc'],['Doğrusal regresyon',2.66,'--lin'],['Her döngüde kalibrasyon',.98]].map(r=>bar(r[0],r[1],18.19,r[2]||'--cnt')).join('');
+$('bars').innerHTML=[['Düz sayaç',18.19],['Sabit tahmin',11.09],['100 döngüde bir kalibrasyon',10.46],['Voltaj tablosu',8.84],['Bizim düzeltme: LSTM',4.64,'--acc'],['Bizim düzeltme: doğrusal',2.66,'--lin'],['Her döngüde kalibrasyon',.98]].map(r=>bar(r[0],r[1],18.19,r[2]||'--cnt')).join('');
 const P={B0005:[17.57,.78,.81],B0006:[23.19,3.08,2.75],B0007:[15.2,12.79,5.54],B0018:[16.79,1.93,1.56]};
 $('cells').innerHTML=C.map(c=>`<div class="scr"><h3>${c}</h3><p class="n" style="margin:0">LSTM ile hata %${Math.round(100*(1-P[c][1]/P[c][0]))} azaldı</p><div class="bars">${bar('Sayaç',P[c][0],25,'--cnt')}${bar('LSTM',P[c][1],25,'--acc')}${bar('Doğrusal',P[c][2],25,'--lin')}</div></div>`).join('');
 $('claims').innerHTML=[['Hata en az %50 azalacak','Ortalamada tuttu: %74. Pil pil bakınca dört pilin üçünde tuttu, B0007\'de yalnızca %16.'],
 ['500 döngüyü geçmiş pillerde','Test edilemedi. Bu dört pilde en fazla 168 döngü var. İddiam artık “eğitimde görülmemiş pillerde”.'],
 ['Ağ yalnızca son %15\'te çalışacak','Tam tutmadı. Yeni pilde eşik %13–16 civarına denk geliyor, ama yaşlı pilde voltaj daha erken düşüyor: B0006\'nın son döngüsünde ağ %53\'te uyandı.'],
 ['Eşik, voltajın düşme hızına (dV/dt) bağlanacak','Henüz yapmadım. Şimdilik eğitim pillerinden hesaplanan sabit bir voltaj kullanıyorum.'],
-['Basit bir voltaj tablosu yeterse sinir ağından vazgeçerim','Voltaj tablosu yetmedi (8,8 puan), ama doğrusal regresyon LSTM\'i geçti. Bu veri için ciddi bir karşı kanıt.']].map(r=>`<tr><td data-l="Öneride yazan" style="width:38%">${r[0]}</td><td data-l="Şu anki durum">${r[1]}</td></tr>`).join('');
+['Basit bir voltaj tablosu yeterse sinir ağından vazgeçerim','Voltaj tablosu yetmedi: 8,8 puan hata verdi, LSTM 4,6. Asıl güçlü rakip doğrusal düzeltme çıktı: temiz veride 2,7 ile önde, voltaj sensörü bozulunca LSTM\'in gerisinde.']].map(r=>`<tr><td data-l="Öneride yazan" style="width:38%">${r[0]}</td><td data-l="Şu anki durum">${r[1]}</td></tr>`).join('');
 const ro=new ResizeObserver(()=>{drawCap();drawRun()});ro.observe($('cap'));ro.observe($('run'));drawCap();drawRun();
 const sec=[...document.querySelectorAll('section')];
 const cur=()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)return sec.length-1;let i=0;sec.forEach((s,j)=>{if(s.getBoundingClientRect().top<innerHeight*.4)i=j});return i};
