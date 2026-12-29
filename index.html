@@ -67,6 +67,31 @@ main{padding:6px;border-radius:26px}section{min-height:0;padding-inline:16px}
 .read{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.steps li+li::before,.steps li:nth-child(3)::before{display:block;left:24px;top:-13px;width:10px;height:13px}.bars div{grid-template-columns:minmax(0,1fr);gap:2px}.tabs{width:100%}.tabs button{padding:0 4px;font-size:16px;flex:1}
 .stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:2px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:14px;font-weight:500}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* bilgisayar: her bölüm pencereli tarayıcıda tek ekrana sığsın */
+@media(min-width:821px){
+body{font-size:16px;line-height:1.45}
+header{min-height:50px;padding-block:4px;font-size:15px}header>a{font-size:19px}header button{min-height:38px;min-width:40px;padding:0 10px}
+html{scroll-padding-top:56px}
+.pole{height:14px;margin-top:0;width:150px}
+main{padding:8px;border-radius:28px;margin-bottom:12px}
+section{min-height:calc(100vh - 78px);padding:22px max(3vw,24px)}
+section:first-child{min-height:calc(100vh - 92px);border-radius:21px 21px 8px 8px}section:last-child{border-radius:8px 8px 21px 21px}
+section>div{max-width:1040px}
+h1{font-size:clamp(38px,4.4vw,54px);margin-bottom:14px}h2{font-size:clamp(30px,3.2vw,40px);margin-bottom:12px}h3{font-size:17px}
+p{margin-bottom:10px}.n{font-size:14px}
+.scr{padding:16px 20px;border-radius:14px}
+#giris svg{max-height:min(400px,calc(100vh - 160px))}
+.steps{margin:18px 0}.steps li{padding:13px 14px;font-size:15px}
+.sum{font-size:15px}.sum b{font-size:46px}.sum i{font-size:30px}
+#dene p{max-width:none}#dene .scr{display:grid;grid-template-columns:290px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:26px}
+#dene .scr>svg{grid-column:2;grid-row:1/4}
+.pick{gap:12px;margin:0}.tabs{width:100%}.tabs button{flex:1;padding:0 2px;font-size:15px;min-height:38px}#dene label{flex-basis:100%;font-size:15px}input[type=range]{height:32px}
+#dene .read{grid-template-columns:1fr 1fr;gap:8px 12px;margin:8px 0}.read div{font-size:14px}.read b{font-size:32px}
+.bars{gap:7px;margin:14px 0 12px}.bars i{height:21px}
+.cells{margin:14px 0}.cells .bars{margin-top:6px;gap:4px}.cells .bars div{font-size:14px}.cells .bars i{height:15px}
+table{font-size:15.5px;margin-top:12px}th,td{padding-block:8px}th{font-size:14px}
+.next{margin-top:16px}#sirada h3[style]{margin-top:22px!important}
+}
 </style>
 </head>
 <body>
@@ -115,7 +140,7 @@ main{padding:6px;border-radius:26px}section{min-height:0;padding-inline:16px}
 <p>Grafikteki dört gerçek pil, testler boyunca kapasitesinin %24 ile %42 arasını kaybetti. En çok kaybeden B0006.</p>
 <p class="n">Şarj durumu (SoC): pilde kalan şarjın yüzdesi. Döngü: pilin bir kez doldurulup boşaltılması.</p>
 </div>
-<div class="scr"><h3>Tam şarjdan çıkan kapasite (Ah)</h3><svg id="cap" height="330" role="img" aria-label="Dört pilin kapasitesi döngü sayısıyla azalıyor: B0005 1,86'dan 1,33'e, B0006 2,04'ten 1,19'a, B0007 1,89'dan 1,43'e, B0018 1,86'dan 1,34'e"></svg></div>
+<div class="scr"><h3>Tam şarjdan çıkan kapasite (Ah)</h3><svg id="cap" height="280" role="img" aria-label="Dört pilin kapasitesi döngü sayısıyla azalıyor: B0005 1,86'dan 1,33'e, B0006 2,04'ten 1,19'a, B0007 1,89'dan 1,43'e, B0018 1,86'dan 1,34'e"></svg></div>
 </div></section>
 
 <section id="fikir"><div>
@@ -137,8 +162,8 @@ main{padding:6px;border-radius:26px}section{min-height:0;padding-inline:16px}
 <div class="scr"><div class="pick"><div class="tabs" id="tabs" role="group" aria-label="Pil"></div><label for="cyc"><span id="cycl"></span><input id="cyc" type="range" min="0" max="6" step="1" value="6"></label></div>
 <div class="read" id="read"></div>
 <p class="n" id="when" aria-live="polite"></p>
-<svg id="run" height="360" role="img" aria-label="Seçilen döngüde gerçek şarj, sayaç, LSTM ve doğrusal regresyon"></svg></div>
-<p class="n" style="margin-top:14px">Yatay eksen: eşikten sonraki dakika. Dikey eksen: şarj (%). Grafiğin üzerinde gezinince o dakikanın değerleri yukarıda görünür. LSTM çizgisi üç ayrı eğitimin ortalaması.</p>
+<svg id="run" height="270" role="img" aria-label="Seçilen döngüde gerçek şarj, sayaç, LSTM ve doğrusal regresyon"></svg></div>
+<p class="n" style="margin-top:14px">Yatay eksen: eşikten sonraki dakika. Dikey eksen: şarj (%). Grafiğin üzerinde gezinince o dakikanın değerleri panelde görünür. LSTM çizgisi üç ayrı eğitimin ortalaması.</p>
 </div></section>
 
 <section id="test"><div>
